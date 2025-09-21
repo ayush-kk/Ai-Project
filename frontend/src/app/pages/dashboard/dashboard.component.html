@@ -1,0 +1,119 @@
+<div class="app-container">
+  <div class="sidebar">
+    <app-sidebar></app-sidebar>
+  </div>
+  
+  <div class="main-content">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading dashboard data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !isLoading" class="error-container">
+      <div class="error-message">
+        <h3>⚠️ Unable to load dashboard</h3>
+        <p>{{ error }}</p>
+        <button class="retry-btn" (click)="refreshDashboard()">
+          <span *ngIf="isRefreshing" class="spinner"></span>
+          {{ isRefreshing ? 'Refreshing...' : 'Retry' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <div *ngIf="!isLoading && !error">
+      <div class="header">
+        <div>
+          <h1 class="welcome-title">Welcome back, {{userName}}! 🌱</h1>
+          <p class="welcome-subtitle">Your eco-friendly shipping dashboard</p>
+          <div class="last-updated">
+            Last updated: {{ getLastUpdatedTime() }}
+            <button class="refresh-btn" (click)="refreshDashboard()" [disabled]="isRefreshing">
+              <span *ngIf="isRefreshing" class="spinner"></span>
+              🔄
+            </button>
+          </div>
+        </div>
+        <div class="total-shipments">
+          <span>Total Shipments</span>
+          <h2>{{totalShipments}}</h2>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <app-stat-card 
+          *ngFor="let stat of stats"
+          [title]="stat.title" 
+          [value]="stat.value" 
+          [change]="stat.change"
+          [icon]="stat.icon"
+          [color]="stat.color">
+        </app-stat-card>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="chart-container card">
+          <div class="card-header">
+            <h3>CO₂ Saved Over Time</h3>
+            <div class="dropdown">
+              <span>3 Months</span>
+              <span class="dropdown-icon">▼</span>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <app-chart [data]="chartData"></app-chart>
+          </div>
+        </div>
+
+        <div class="coupons-container card">
+          <div class="card-header">
+            <h3>Green Coupons</h3>
+            <div class="available-tag">{{coupons.length}} Available</div>
+          </div>
+          <app-coupons [coupons]="coupons" (couponClick)="onCouponClick($event)"></app-coupons>
+          <div class="coupon-actions">
+            <button class="btn btn-outline" (click)="showAllCoupons()">See All Coupons</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="shipments-container card">
+        <div class="card-header">
+          <h3>Recent Shipments</h3>
+          <button class="btn btn-outline" routerLink="/shipment-data">View All</button>
+        </div>
+        <app-shipments-table [shipments]="recentShipments"></app-shipments-table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Coupons Modal Dialog -->
+<div class="modal-overlay" *ngIf="showCouponsModal" (click)="closeCouponsModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>🎫 All Available Coupons</h2>
+      <button class="close-btn" (click)="closeCouponsModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="coupons-grid">
+        <div class="coupon-card" *ngFor="let coupon of coupons">
+          <div class="coupon-header">
+            <h3>{{coupon.title}}</h3>
+            <div class="coupon-discount">{{coupon.discount}}</div>
+          </div>
+          <p class="coupon-description">{{coupon.description}}</p>
+          <div class="coupon-details">
+            <span class="coupon-code">Code: {{coupon.code}}</span>
+            <span class="coupon-expiry">Expires: {{coupon.expires}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <p class="coupon-note">💡 Copy any coupon code to use during checkout</p>
+      </div>
+    </div>
+  </div>
+</div>

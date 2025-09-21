@@ -1,0 +1,174 @@
+<div class="container py-5" style="background: #f0fdf4; min-height: 100vh;">
+  <!-- Loading state -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-success" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3">Loading booking details...</p>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="error && !booking" class="alert alert-warning text-center">
+    <h5>⚠️ Unable to load booking details</h5>
+    <p>{{ error }}</p>
+    <button class="btn btn-primary" (click)="loadBookingDetails()">Retry</button>
+  </div>
+
+  <!-- Main content -->
+  <div *ngIf="booking && !loading">
+    <div class="text-center mb-4">
+      <h2 class="text-success mt-4">Booking Confirmation</h2>
+      <p>Your eco-friendly shipment is ready to go</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <!-- Dynamic booking details -->
+            <div class="row">
+              <div class="col-sm-6">
+                <p><strong>From:</strong> {{ booking.from_city }}</p>
+                <p><strong>To:</strong> {{ booking.to_city }}</p>
+                <p><strong>Weight:</strong> {{ booking.weight }} tons</p>
+                <p><strong>Distance:</strong> {{ booking.distance | number:'1.0-0' }} miles</p>
+              </div>
+              <div class="col-sm-6">
+                <p><strong>ETA:</strong> {{ formatETA(booking.eta_hours) }}</p>
+                <p><strong>Cargo Type:</strong> {{ booking.cargo_type }}</p>
+                <p><strong>ID:</strong> {{ booking.booking_id }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm mt-4">
+          <div class="card-body">
+            <h5 class="card-title">Transport Route</h5>
+            <p>{{ booking.route_mode }}</p>
+            <div class="d-flex justify-content-between text-center mt-3">
+              <div>
+                <p class="text-success fw-bold">Eco Score</p>
+                <h4>{{ booking.eco_score }}%</h4>
+              </div>
+              <div>
+                <p class="text-primary fw-bold">CO₂ Saved</p>
+                <h4>{{ booking.co2_saved | number:'1.1-1' }}kg</h4>
+              </div>
+              <div>
+                <p class="text-danger fw-bold">Emissions</p>
+                <h4>{{ booking.co2_emissions | number:'1.1-1' }}kg</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm mt-4">
+          <div class="card-body">
+            <h5 class="card-title">Shipment Timeline</h5>
+            <ul class="list-group list-group-flush">
+              <li *ngFor="let item of booking.timeline" class="list-group-item" 
+                  [class.text-success]="item.completed">
+                {{ item.status }} {{ item.description }}: {{ item.date }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Pricing Summary</h5>
+            <p><strong>Base Cost:</strong> ${{ originalCost | number:'1.2-2' }}</p>
+            
+            <!-- Show coupon savings if applied -->
+            <div *ngIf="couponApplied" class="text-success small">
+              {{ getCouponSavingsText() }}
+            </div>
+            
+            <p><strong>Total Amount:</strong> 
+              <span class="text-success">${{ currentCost | number:'1.2-2' }}</span>
+            </p>
+            
+            <input class="form-control my-2" 
+                   placeholder="Enter coupon code" 
+                   [(ngModel)]="couponCode"
+                   [disabled]="couponApplied !== null">
+            <button class="btn btn-success w-100" 
+                    (click)="applyCoupon()"
+                    [disabled]="!couponCode.trim() || couponApplied !== null">
+              {{ couponApplied ? 'Coupon Applied ✓' : 'Apply' }}
+            </button>
+            
+            <!-- Enhanced Clickable Coupons Section -->
+            <div class="mt-3">
+              <h6 class="text-muted mb-2">💳 Available Coupons (Click to apply):</h6>
+              <div class="coupon-list">
+                <div *ngFor="let coupon of availableCoupons" 
+                     class="coupon-item" 
+                     [class.coupon-disabled]="couponApplied !== null"
+                     [class.coupon-applied]="couponApplied?.coupon_code === coupon.code"
+                     (click)="selectCoupon(coupon)"
+                     [title]="getCouponTooltip(coupon)">
+                  <div class="coupon-header">
+                    <span class="coupon-code">{{ coupon.code }}</span>
+                    <span class="coupon-savings">{{ coupon.displayText }}</span>
+                  </div>
+                  <div class="coupon-description">{{ coupon.description }}</div>
+                  <div class="coupon-minimum" *ngIf="coupon.minAmount">
+                    Min. order: ${{ coupon.minAmount | number:'1.0-0' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn btn-primary w-100 mt-3" (click)="proceedToPayment()">
+              Proceed to Payment (${{ currentCost | number:'1.2-2' }})
+            </button>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Quick Actions</h5>
+            <button class="btn mb-2 w-100" 
+                    [class.btn-outline-dark]="paymentCompleted"
+                    [class.btn-secondary]="!paymentCompleted"
+                    [disabled]="!paymentCompleted"
+                    (click)="downloadInvoice()"
+                    [title]="paymentCompleted ? 'Download your invoice' : 'Complete payment to download invoice'">
+              📄 {{ paymentCompleted ? 'Download Invoice' : 'Download Invoice (Payment Required)' }}
+            </button>
+            <button class="btn btn-info w-100 mb-2" (click)="viewAllShipments()">📦 View All My Shipments</button>
+            <button class="btn btn-outline-primary w-100 mb-2" (click)="viewDashboard()">📊 View Dashboard</button>
+            <button class="btn btn-outline-success w-100" (click)="newShipment()">➕ New Shipment</button>
+          </div>
+        </div>
+        <div class="card shadow-sm">
+          <div class="card-body text-center" style="background: linear-gradient(to right, #667eea, #764ba2); color: white;">
+            <h6>Need Help?</h6>
+            <p class="small">Our support team is available 24/7 to assist you</p>
+            <button class="btn btn-light" (click)="contactSupport()">Contact Support</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Form Dialog -->
+    <div class="modal-overlay" *ngIf="showPaymentForm">
+      <div class="modal-container">
+        <app-payment-form 
+          (closeForm)="onPaymentFormClose()" 
+          (paymentComplete)="onPaymentSuccess()">
+        </app-payment-form>
+      </div>
+    </div>
+
+    <!-- Payment Success Dialog -->
+    <div class="modal-overlay" *ngIf="showPaymentSuccess">
+      <div class="modal-container">
+        <app-payment-success
+          (continue)="onPaymentSuccessContinue()"
+          (viewDashboard)="onPaymentSuccessDashboard()">
+        </app-payment-success>
+      </div>
+    </div>
+  </div>
+</div>

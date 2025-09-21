@@ -1,0 +1,86 @@
+:host {
+  font-family: 'ubuntu', sans-serif !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 380px; /* Reduced from 420px */
+  padding: 16px; /* Reduced from 20px */
+  text-align: center;
+}
+
+.success-icon {
+  background-color: #26c766;
+  width: 64px; /* Reduced from 80px */
+  height: 64px; /* Reduced from 80px */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px; /* Reduced from 20px */
+  
+  svg {
+    width: 32px; /* Reduced from 40px */
+    height: 32px; /* Reduced from 40px */
+  }
+}
+
+.success-title {
+  font-size: 20px; /* Reduced from 24px */
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 12px; /* Reduced from 16px */
+}
+
+.success-message {
+  font-size: 14px; /* Reduced from 16px */
+  color: #4a5568;
+  line-height: 1.4; /* Reduced from 1.5 */
+  margin-bottom: 20px; /* Reduced from 24px */
+}
+
+.button-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Reduced from 12px */
+}
+
+.continue-button {
+  width: 100%;
+  padding: 12px; /* Reduced from 14px */
+  border: none;
+  border-radius: 6px; /* Reduced from 8px */
+  background: linear-gradient(to right, #26c766, #4299e1);
+  color: white;
+  font-size: 15px; /* Reduced from 16px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.dashboard-button {
+  width: 100%;
+  padding: 12px; /* Reduced from 14px */
+  border: none;
+  border-radius: 6px; /* Reduced from 8px */
+  background-color: #f1f5f9;
+  color: #4a5568;
+  font-size: 15px; /* Reduced from 16px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  
+  &:hover {
+    background-color: #e2e8f0;
+  }
+}

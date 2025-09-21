@@ -1,0 +1,455 @@
+/* Route Card Component Styles */
+
+.route-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow: hidden;
+  width: 100%;
+  display: block;
+  
+  &.recommended {
+    border: 2px solid #10b981;
+  }
+}
+
+.recommended-badge {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.card-content {
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap; /* Allow content to wrap on smaller screens */
+}
+
+.transport-section {
+  width: 150px;
+  
+  h3 {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 12px;
+  }
+}
+
+.transport-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-icons {
+  display: flex;
+  align-items: center;
+}
+
+.mode-item {
+  display: flex;
+  align-items: center;
+}
+
+.mode-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  
+  &[data-mode="rail"] {
+    background-color: #3b82f6;
+  }
+  
+  &[data-mode="ev"] {
+    background-color: #10b981;
+  }
+  
+  &[data-mode="walk"] {
+    background-color: #8b5cf6;
+  }
+  
+  &[data-mode="highway"] {
+    background-color: #f59e0b;
+  }
+  
+  &[data-mode="ship"] {
+    background-color: #06b6d4;
+  }
+}
+
+.connector {
+  height: 2px;
+  width: 12px;
+  background-color: #d1d5db;
+  margin: 0 4px;
+}
+
+.mode-labels {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.metrics-section {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0; /* Prevent overflow */
+}
+
+.metric-card {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  
+  .metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    
+    .material-icons {
+      font-size: 20px;
+    }
+  }
+  
+  .metric-content {
+    width: 100%;
+  }
+  
+  .metric-label {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+  
+  .metric-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+  }
+}
+
+.time-metric {
+  .metric-icon {
+    background-color: #dbeafe;
+    
+    .material-icons {
+      color: #3b82f6;
+    }
+  }
+}
+
+.cost-metric {
+  .metric-icon {
+    background-color: #d1fae5;
+    
+    .material-icons {
+      color: #10b981;
+    }
+  }
+}
+
+.co2-section {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.co2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.co2-title {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.co2-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.impact-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  width: fit-content;
+  
+  &.excellent {
+    background-color: #d1fae5;
+    color: #065f46;
+  }
+  
+  &.good {
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+  
+  &.high {
+    background-color: #fee2e2;
+    color: #b91c1c;
+  }
+  
+  .impact-icon {
+    display: flex;
+    align-items: center;
+    
+    .material-icons {
+      font-size: 14px;
+    }
+  }
+}
+
+.co2-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.co2-bar {
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 4px;
+  
+  .co2-progress {
+    height: 100%;
+    
+    &.excellent {
+      background-color: #10b981;
+    }
+    
+    &.good {
+      background-color: #f59e0b;
+    }
+    
+    &.high {
+      background-color: #ef4444;
+    }
+  }
+}
+
+.co2-value {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.eco-score-section {
+  background-color: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eco-score-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.eco-score-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-bottom: 8px;
+  
+  &.excellent {
+    background-color: #10b981;
+  }
+  
+  &.good {
+    background-color: #f59e0b;
+  }
+  
+  &.high {
+    background-color: #ef4444;
+  }
+  
+  .score-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  .score-text {
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+}
+
+.reliability-text {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.route-description {
+  padding: 0 20px;
+  margin-bottom: 16px;
+  color: #4b5563;
+  font-weight: 600; /* 🔧 BOLD: Make Claude AI summaries bold */
+  line-height: 1.5; /* Improve readability */
+  font-size: 14px; /* Slightly larger for better visibility */
+}
+
+.eco-info {
+  margin: 0 20px 16px;
+  background-color: #ecfdf5;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  
+  .eco-info-icon {
+    color: #10b981;
+    
+    .material-icons {
+      font-size: 20px;
+    }
+  }
+  
+  .eco-info-text {
+    font-size: 14px;
+    color: #065f46;
+  }
+}
+
+.card-actions {
+  padding: 16px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    
+    .material-icons {
+      font-size: 18px;
+    }
+  }
+  
+  .eco-choice {
+    background-color: #10b981;
+  }
+}
+
+.horizontal-co2 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: flex-start;
+  padding: 1rem 0;
+
+  .co2-header,
+  .impact-badge,
+  .co2-label,
+  .co2-bar {
+    margin: 0;
+  }
+  .co2-header {
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 120px;
+  }
+  .impact-badge {
+    min-width: 120px;
+  }
+  .co2-label {
+    min-width: 120px;
+  }
+  .co2-bar {
+    flex: 1;
+    min-width: 120px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .horizontal-co2 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .metrics-section {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .card-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .mode-icons {
+    justify-content: center;
+  }
+  
+  .mode-labels {
+    text-align: center;
+  }
+}
+
+@media (max-width: 992px) {
+  .card-content {
+    flex-direction: column;
+  }
+  
+  .transport-section {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+}

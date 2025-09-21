@@ -1,0 +1,30 @@
+<div class="shipments-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Shipment ID</th>
+        <th>Route</th>
+        <th>Mode</th>
+        <th>Cost</th>
+        <th>CO₂</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let shipment of shipments">
+        <td class="shipment-id">{{shipment.id}}</td>
+        <td>{{shipment.route}}</td>
+        <td>{{shipment.mode}}</td>
+        <td class="cost">{{shipment.cost}}</td>
+        <td class="co2">{{shipment.co2}}</td>
+        <td>
+          <span class="status-badge" [ngClass]="{'delivered': shipment.status === 'Delivered', 'transit': shipment.status === 'In Transit'}">
+            {{shipment.status}}
+          </span>
+        </td>
+        <td>{{formatDate(shipment.date)}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,21 @@
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <img src="assets/images/logo.png" alt="ECO-route Logo" class="sidebar-logo">
+    </div>
+    <div class="logo-text">ECO-route</div>
+  </div>
+  
+  <app-user-profile></app-user-profile>
+  
+  <nav class="menu">
+    <ul>
+      <li *ngFor="let item of menuItems" [class.active]="isActive(item.route)" (click)="navigate(item)">
+        <a [routerLink]="[item.route]">
+          <span class="menu-icon" [innerHTML]="getIcon(item.icon)"></span>
+          <span class="menu-text">{{item.name}}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

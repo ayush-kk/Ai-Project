@@ -1,0 +1,112 @@
+<div class="shipment-container">
+  <div class="header">
+    <h1>My Shipments</h1>
+    <p class="subtitle">Track and manage all your eco-friendly shipments</p>
+  </div>
+
+  <div class="filters-container">
+    <div class="status-filters">
+      <button 
+        [class.active]="currentFilter === 'All'" 
+        (click)="filterShipments('All')"
+        class="filter-btn">
+        All ({{ statusCounts.All }})
+      </button>
+      <button 
+        [class.active]="currentFilter === 'Processing'" 
+        (click)="filterShipments('Processing')"
+        class="filter-btn">
+        Processing ({{ statusCounts.Processing }})
+      </button>
+      <button 
+        [class.active]="currentFilter === 'In Transit'" 
+        (click)="filterShipments('In Transit')"
+        class="filter-btn">
+        In Transit ({{ statusCounts['In Transit'] }})
+      </button>
+      <button 
+        [class.active]="currentFilter === 'Delivered'" 
+        (click)="filterShipments('Delivered')"
+        class="filter-btn">
+        Delivered ({{ statusCounts.Delivered }})
+      </button>
+    </div>
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="Search shipments..." 
+        (input)="onSearch($event)"
+        class="search-input">
+    </div>
+  </div>
+
+  <div class="shipments-grid">
+    <div class="shipment-card" *ngFor="let shipment of filteredShipments">
+      <div class="shipment-header">
+        <div class="shipment-id">
+          <h3>{{ shipment.id }}</h3>
+          <span class="shipment-date">{{ shipment.date }}</span>
+        </div>
+        <div class="shipment-status" [ngClass]="shipment.status.toLowerCase().replace(' ', '-')">
+          {{ shipment.status }}
+        </div>
+      </div>
+
+      <div class="shipment-route">
+        <div class="location">
+          <i class="location-icon origin"></i>
+          <span>{{ shipment.origin }}</span>
+        </div>
+        <div class="route-arrow">→</div>
+        <div class="location">
+          <i class="location-icon destination"></i>
+          <span>{{ shipment.destination }}</span>
+        </div>
+      </div>
+
+      <div class="shipment-details">
+        <div class="transport-type">
+          <i class="transport-icon"></i>
+          <span>{{ shipment.transportType }}</span>
+        </div>
+        <div class="weight">
+          <i class="weight-icon"></i>
+          <span>{{ shipment.weight }} tons</span>
+        </div>
+      </div>
+
+      <div class="shipment-metrics">
+        <div class="metric">
+          <div class="metric-label">Cost</div>
+          <div class="metric-value cost">{{ shipment.cost | currency:'USD':'symbol' }}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">CO<sub>2</sub> Emissions</div>
+          <div class="metric-value emissions">{{ shipment.co2Emissions }}{{ shipment.co2Unit }}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Eco Score</div>
+          <div class="metric-value eco-score" [ngClass]="shipment.ecoScore >= 90 ? 'high' : shipment.ecoScore >= 70 ? 'medium' : 'low'">
+            {{ shipment.ecoScore }}/100
+          </div>
+        </div>
+      </div>
+
+      <div class="estimated-delivery" *ngIf="shipment.estimatedDelivery">
+        <span class="delivery-label">Estimated Delivery:</span>
+        <span class="delivery-date">{{ shipment.estimatedDelivery }}</span>
+      </div>
+
+      <div class="shipment-actions">
+        <button class="action-btn view-details">
+          <i class="view-icon"></i>
+          View Details
+        </button>
+        <button class="action-btn download-invoice" (click)="downloadInvoice(shipment.id)">
+          <i class="download-icon"></i>
+          Download Invoice
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

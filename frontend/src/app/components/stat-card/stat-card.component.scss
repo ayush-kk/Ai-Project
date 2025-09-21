@@ -1,0 +1,149 @@
+.stat-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  position: relative;
+
+  .leaf-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  // Enhanced CO2 Saved card styles
+  .co2-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .co2-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background: linear-gradient(135deg, #10b981, #22c55e);
+      color: white;
+      font-size: 8px;
+      font-weight: bold;
+      padding: 2px 4px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  // Enhanced Total Savings card styles
+  .savings-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .savings-sparkle {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      font-size: 12px;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+  }
+
+  // Enhanced Active Coupons card styles
+  .coupon-icon-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .coupon-percent {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 3px;
+      border-radius: 3px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  &.bg-green {
+    background-color: #ecfdf5;
+    color: #10b981;
+  }
+
+  &.bg-blue {
+    background-color: #eff6ff;
+    color: #3b82f6;
+  }
+
+  &.bg-purple {
+    background-color: #f5f3ff;
+    color: #8b5cf6;
+  }
+
+  &.bg-orange {
+    background-color: #fff7ed;
+    color: #f97316;
+  }
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.stat-title {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.stat-change {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 6px;
+  background-color: #ecfdf5;
+  border-radius: 3px;
+  overflow: hidden;
+
+  .progress-fill {
+    height: 100%;
+    width: 70%;
+    background-color: #10b981;
+    border-radius: 3px;
+  }
+}
+
+// Sparkle animation for savings card
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.8;
+  }
+}

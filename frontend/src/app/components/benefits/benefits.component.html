@@ -1,0 +1,7 @@
+<div class="benefits-container">
+  <div class="benefit-card" *ngFor="let benefit of benefits" [style.background-color]="benefit.bgColor">
+    <div class="benefit-icon">{{ benefit.icon }}</div>
+    <h3 class="benefit-title">{{ benefit.title }}</h3>
+    <p class="benefit-description">{{ benefit.description }}</p>
+  </div>
+</div>

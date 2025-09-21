@@ -1,0 +1,3 @@
+Hi,welcome to our project Eco-transit Ai 
+kindly unzip both the folders and load them in you any environment eg. Vscode.
+follow Read Me file for technical instructions.

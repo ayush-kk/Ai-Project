@@ -1,0 +1,119 @@
+.sidebar {
+  width: 250px;
+  height: 100%;
+  background-color: white;
+  box-shadow: 1px 0 5px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #00c853, #00b0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.menu {
+  margin-top: 20px;
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    li {
+      margin-bottom: 8px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      
+      a {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        color: #6b7280;
+        text-decoration: none;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+      
+      .menu-icon {
+        margin-right: 12px;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+      
+      .menu-text {
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+      
+      // Enhanced hover effect for non-active items with green tint
+      &:hover:not(.active) {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.05));
+        transform: translateX(3px);
+        border-left: 2px solid rgba(16, 185, 129, 0.3);
+        
+        a {
+          color: #059669;
+        }
+        
+        .menu-icon {
+          color: #10b981;
+          transform: scale(1.05);
+        }
+        
+        .menu-text {
+          color: #059669;
+        }
+      }
+      
+      &.active {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+        border-left: 4px solid #10b981;
+        
+        a {
+          color: #059669;
+          font-weight: 600;
+        }
+        
+        .menu-icon {
+          color: #10b981;
+          transform: scale(1.1);
+        }
+        
+        .menu-text {
+          color: #059669;
+          font-weight: 600;
+        }
+        
+        &:hover {
+          background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.15));
+          transform: translateX(2px);
+        }
+      }
+    }
+  }
+}

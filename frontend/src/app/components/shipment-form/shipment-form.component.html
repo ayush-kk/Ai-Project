@@ -1,0 +1,221 @@
+<div class="app-container">
+  <app-shipment-data-sidebar></app-shipment-data-sidebar>
+  
+  <div class="content-container">
+    <div class="shipment-form-container card">
+      <h2 class="form-title">🚚 Plan Your Eco-Friendly Shipment</h2>
+      <p class="form-subtitle">Enter your shipment details and let our AI find the most sustainable route</p>
+      
+      <form [formGroup]="shipmentForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>
+              <span class="icon">📍</span> From City
+            </label>
+            <select formControlName="fromCity">
+              <option value="" disabled>Select departure city</option>
+              <option *ngFor="let city of cities$ | async" [value]="city">{{ city }}</option>
+            </select>
+            <div class="error" *ngIf="shipmentForm.get('fromCity')?.invalid && shipmentForm.get('fromCity')?.touched">
+              Please select a departure city
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <span class="icon">📍</span> To City
+            </label>
+            <select formControlName="toCity">
+              <option value="" disabled>Select destination city</option>
+              <option *ngFor="let city of cities$ | async" [value]="city">{{ city }}</option>
+            </select>
+            <div class="error" *ngIf="shipmentForm.get('toCity')?.invalid && shipmentForm.get('toCity')?.touched">
+              Please select a destination city
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>
+              <span class="icon">⚖️</span> Shipment Weight (kg)
+            </label>
+            <input 
+              type="number" 
+              formControlName="weight" 
+              placeholder="e.g. 10"
+              min="0.1"
+              step="0.1"
+            >
+            <div class="error" *ngIf="shipmentForm.get('weight')?.invalid && shipmentForm.get('weight')?.touched">
+              Please enter a valid weight
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <span class="icon">📦</span> Shipment Type
+            </label>
+            <select formControlName="shipmentType">
+              <option value="" disabled>Select shipment type</option>
+              <option *ngFor="let type of shipmentTypes" [value]="type">{{ type }}</option>
+            </select>
+            <div class="error" *ngIf="shipmentForm.get('shipmentType')?.invalid && shipmentForm.get('shipmentType')?.touched">
+              Please select a shipment type
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="icon">🔢</span> Shipment Quantity
+            </label>
+            <input 
+              type="number" 
+              formControlName="quantity" 
+              placeholder="Enter quantity"
+              min="1"
+              step="1"
+              value="1"
+            >
+            <div class="error" *ngIf="shipmentForm.get('quantity')?.invalid && shipmentForm.get('quantity')?.touched">
+              Please enter a valid quantity
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>
+              <span class="icon">📅</span> Start Date
+            </label>
+            <input 
+              type="date" 
+              formControlName="startDate"
+              min="{{ today }}"
+            >
+            <div class="error" *ngIf="shipmentForm.get('startDate')?.invalid && shipmentForm.get('startDate')?.touched">
+              Please select a start date
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="icon">📅</span> End Date
+            </label>
+            <input 
+              type="date" 
+              formControlName="endDate"
+              min="{{ today }}"
+            >
+            <div class="error" *ngIf="shipmentForm.get('endDate')?.invalid && shipmentForm.get('endDate')?.touched">
+              Please select an end date
+            </div>
+          </div>
+        </div>
+
+        <!-- Add email field for user identification -->
+        <div class="form-group">
+          <label>
+            <span class="icon">📧</span> Your Email Address
+          </label>
+          <input 
+            type="email" 
+            formControlName="userEmail"
+            placeholder="Enter your email address (for shipment tracking)"
+          >
+          <div class="error" *ngIf="shipmentForm.get('userEmail')?.invalid && shipmentForm.get('userEmail')?.touched">
+            <div *ngIf="shipmentForm.get('userEmail')?.errors?.['required']">Email address is required</div>
+            <div *ngIf="shipmentForm.get('userEmail')?.errors?.['email']">Please enter a valid email address</div>
+          </div>
+        </div>
+        
+        <div class="form-group preferences">
+          <label class="preferences-label">
+            <span class="icon">🔍</span> Shipping Preferences
+          </label>
+          
+          <div formGroupName="preferences">
+            <div class="checkbox-container">
+              <input type="checkbox" id="lowEmissions" formControlName="lowEmissions" (change)="onLowEmissionsChange($event)">
+              <label for="lowEmissions">Prioritize Low CO₂ Emissions</label>
+            </div>
+            
+            <div class="checkbox-container">
+              <input type="checkbox" id="sharedLoad" formControlName="sharedLoad">
+              <label for="sharedLoad">Share Load with Other Shipments</label>
+            </div>
+            
+            <div class="checkbox-container">
+              <input type="checkbox" id="flexibleEta" formControlName="flexibleEta">
+              <label for="flexibleEta">Flexible ETA (Estimated Time of Arrival)</label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- AGUI Visualization Toggle -->
+        <div class="form-group agui-toggle">
+          <div class="checkbox-container">
+            <input type="checkbox" id="useAguiVisualization" [(ngModel)]="useAguiVisualization" [ngModelOptions]="{standalone: true}">
+            <label for="useAguiVisualization">
+              <span class="icon">🧠</span> Show AI Thinking Process (AGUI Visualization)
+            </label>
+          </div>
+          <div class="agui-description" *ngIf="useAguiVisualization">
+            You'll see Claude 3.5's thought process while planning your shipment
+          </div>
+        </div>
+
+        <!-- Eco-Friendly Confirmation Dialog -->
+        <div class="modal-overlay" *ngIf="showEcoDialog">
+          <div class="eco-dialog">
+            <div class="eco-dialog-header">
+              <h3>🌱 Eco-Friendly Choice Confirmation</h3>
+            </div>
+            <div class="eco-dialog-body">
+              <p>By choosing the <strong>Low CO₂ Emissions</strong> option, you're making a positive environmental impact!</p>
+              
+              <div class="impact-stats">
+                <div class="impact-item">
+                  <div class="impact-icon">🌳</div>
+                  <div class="impact-text">
+                    <strong>{{ ecoImpactData.treesPlanted }}</strong> trees planted equivalent
+                  </div>
+                </div>
+                <div class="impact-item">
+                  <div class="impact-icon">🌍</div>
+                  <div class="impact-text">
+                    <strong>{{ ecoImpactData.co2Saved }}kg</strong> CO₂ emissions saved
+                  </div>
+                </div>
+                <div class="impact-item">
+                  <div class="impact-icon">💰</div>
+                  <div class="impact-text">
+                    <strong>${{ ecoImpactData.costIncrease }}</strong> additional cost for sustainability
+                  </div>
+                </div>
+              </div>
+              
+              <p class="confirmation-text">
+                Are you ready to make this eco-conscious choice for your shipment?
+              </p>
+            </div>
+            <div class="eco-dialog-actions">
+              <button type="button" class="btn-cancel" (click)="cancelEcoChoice()">
+                Cancel
+              </button>
+              <button type="button" class="btn-confirm" (click)="confirmEcoChoice()">
+                Yes, Go Green! 🌱
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="btn btn-primary submit-button" [disabled]="isLoading || shipmentForm.invalid">
+          <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          {{ isLoading ? 'Processing...' : (useAguiVisualization ? 'Visualize AI Planning' : 'Plan Shipment') }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

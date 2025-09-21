@@ -1,0 +1,167 @@
+<div class="route-simulation">
+  <h1 class="title">Route Simulation Results</h1>
+  <p class="subtitle">AI-optimized multimodal transportation scenarios for your shipment</p>
+
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Optimizing routes...</p>
+  </div>
+  
+  <!-- Main Content (only show when not loading) -->
+  <div class="route-simulation-content" *ngIf="!isLoading">
+    <!-- Filter Summary Card -->
+    <div class="filter-card card">
+      <div class="filter-items">
+        <div class="filter-item">
+          <span class="filter-icon location-icon"></span>
+          <span class="filter-label">Route:</span>
+          <span class="filter-value" *ngIf="filter$ | async as filter">{{ filter.origin }} → {{ filter.destination }}</span>
+        </div>
+        <div class="filter-item">
+          <span class="filter-icon weight-icon"></span>
+          <span class="filter-label">Weight:</span>
+          <span class="filter-value" *ngIf="filter$ | async as filter">{{ filter.weight }} tons</span>
+        </div>
+        <div class="filter-item">
+          <span class="filter-icon type-icon"></span>
+          <span class="filter-label">Type:</span>
+          <span class="filter-value" *ngIf="filter$ | async as filter">{{ filter.type }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Summary Card -->
+    <div class="summary-card card" *ngIf="summary">
+      <div class="summary-icon">
+        <span class="material-icons">smart_toy</span>
+      </div>
+      <div class="summary-content">
+        <h3>AI Route Recommendation</h3>
+        <p>{{ summary }}</p>
+      </div>
+    </div>
+
+    <!-- Sort Options Card -->
+    <div class="sort-card card">
+      <div class="sort-header">
+        <div class="sort-title">
+          <span class="material-icons">filter_list</span>
+          <span>Sort & Compare Routes</span>
+        </div>
+        <div class="sort-options">
+          <span class="sort-label">Sort by:</span>
+          <button class="sort-btn" [class.active]="sortBy === 'recommended'" (click)="setSortBy('recommended')">
+            <span class="material-icons">thumb_up</span>
+            Recommended
+          </button>
+          <button class="sort-btn" [class.active]="sortBy === 'eco'" (click)="setSortBy('eco')">
+            <span class="material-icons">eco</span>
+            Eco Score
+          </button>
+          <button class="sort-btn" [class.active]="sortBy === 'cost'" (click)="setSortBy('cost')">
+            <span class="material-icons">attach_money</span>
+            Cost
+          </button>
+          <button class="sort-btn" [class.active]="sortBy === 'time'" (click)="setSortBy('time')">
+            <span class="material-icons">schedule</span>
+            Time
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Routes Container -->
+    <div class="routes-container">
+      <app-route-card 
+        *ngFor="let route of routes$ | async" 
+        [route]="route">
+      </app-route-card>
+    </div>
+
+    <!-- Comparison Charts -->
+    <div class="comparison-container card">
+      <h2 class="comparison-title">
+        <span class="material-icons">bar_chart</span>
+        Interactive Route Comparison
+      </h2>
+      
+      <div class="comparison-tabs">
+        <button class="tab-btn" [class.active]="activeTab === 'cost'" (click)="setActiveTab('cost')">
+          <span class="material-icons">attach_money</span>
+          Cost Analysis
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'time'" (click)="setActiveTab('time')">
+          <span class="material-icons">schedule</span>
+          Time Analysis
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'eco'" (click)="setActiveTab('eco')">
+          <span class="material-icons">eco</span>
+          Eco Impact
+        </button>
+      </div>
+      
+      <div class="comparison-chart">
+        <!-- Cost Analysis Chart -->
+        <div class="chart-container" *ngIf="activeTab === 'cost' && (routes$ | async) as routes">
+          <div class="chart-row" *ngFor="let route of routes">
+            <div class="chart-label">{{ getRouteChartLabel(route) }}</div>
+            <div class="chart-bar">
+              <div class="bar-fill cost-bar" [style.width.%]="calculateBarWidth(route.totalCost, 'cost')">
+                ${{ route.totalCost.toLocaleString() }}
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Time Analysis Chart -->
+        <div class="chart-container" *ngIf="activeTab === 'time' && (routes$ | async) as routes">
+          <div class="chart-row" *ngFor="let route of routes">
+            <div class="chart-label">{{ getRouteChartLabel(route) }}</div>
+            <div class="chart-bar">
+              <div class="bar-fill time-bar" [style.width.%]="calculateBarWidth(route.duration, 'time')">
+                {{ route.estimatedTime.hours }}h {{ route.estimatedTime.minutes }}m
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Eco Impact Chart -->
+        <div class="chart-container" *ngIf="activeTab === 'eco' && (routes$ | async) as routes">
+          <div class="chart-row" *ngFor="let route of routes">
+            <div class="chart-label">{{ getRouteChartLabel(route) }}</div>
+            <div class="chart-bar">
+              <div 
+                class="bar-fill" 
+                [class]="getImpactClass(route.emissions.impact)"
+                [style.width.%]="calculateBarWidth(route.emissions.amount, 'emissions')">
+                {{ formatEmissionsValue(route) }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <div class="left-actions">
+        <button class="btn-secondary" (click)="planAnotherShipment()">
+          <span class="material-icons">arrow_back</span>
+          Plan Another Shipment
+        </button>
+      </div>
+      <div class="right-actions">
+        <button class="btn-primary" (click)="bookSelectedRoute()">
+          <span class="material-icons">check</span>
+          Book Selected Route
+        </button>
+      </div>
+    </div>
+
+    <div class="help-text">
+      <p>Need help choosing? <a href="#">Contact our logistics experts</a></p>
+    </div>
+  </div>
+</div>
+

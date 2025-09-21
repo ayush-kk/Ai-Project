@@ -1,0 +1,297 @@
+<div class="landing-page">
+  <!-- Navigation Bar styled after navbar.png -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <img src="assets/images/logo.png" alt="ECO-route-AI Logo" class="logo">
+        <span class="logo-text">ECO-route-AI</span>
+      </div>
+      <div class="navbar-links">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button class="login-btn" routerLink="/login">Login</button>
+        <button class="signup-btn" routerLink="/register">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area with background_image.png -->
+  <div id="home" class="landing-container">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left column - Text content -->
+        <div class="col-lg-6 text-content fade-in-section">
+          <div class="text-block">
+            <h1 class="typewriter">
+              <span>{{typewriterText1}}</span>
+              <br>
+              <span>{{typewriterText2}}</span>
+            </h1>
+            <p>EcoRoute AI uses advanced GenAI to simulate and optimize multimodal transportation routes, helping companies reduce carbon emissions while maintaining efficiency and cost-effectiveness.</p>
+            
+            <div class="stats-container">
+              <div class="stat-item">
+                <div class="counter">{{carbonReductionCounter}}%</div>
+                <div class="stat-label">Carbon Reduction</div>
+              </div>
+              <div class="stat-item">
+                <div class="counter">{{costSavingsCounter}}%</div>
+                <div class="stat-label">Cost Savings</div>
+              </div>
+            </div>
+            
+            <div class="cta-buttons">
+              <button class="start-route-btn" routerLink="/login">Start Your First Route</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right column - Image column -->
+        <div class="col-lg-6 image-column">
+          <!-- Background image will be displayed here through CSS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Features</h2>
+        <p>Discover the powerful capabilities that make EcoRoute AI the leading choice for sustainable logistics</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">psychology</span>
+          </div>
+          <h3>AI-Powered Route Optimization</h3>
+          <p>Advanced machine learning algorithms analyze thousands of route combinations to find the most efficient and eco-friendly transportation paths.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">eco</span>
+          </div>
+          <h3>Carbon Footprint Tracking</h3>
+          <p>Real-time monitoring and calculation of CO₂ emissions for every shipment, helping you meet sustainability goals and regulations.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">local_shipping</span>
+          </div>
+          <h3>Multimodal Transportation</h3>
+          <p>Seamlessly combine road, rail, sea, and air transport modes to optimize cost, time, and environmental impact.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">analytics</span>
+          </div>
+          <h3>Real-time Analytics</h3>
+          <p>Comprehensive dashboards and reports provide insights into your logistics performance, costs, and environmental impact.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">schedule</span>
+          </div>
+          <h3>Dynamic Route Planning</h3>
+          <p>Adapt to changing conditions with real-time route adjustments based on weather, traffic, and capacity constraints.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <span class="material-icons">savings</span>
+          </div>
+          <h3>Cost Optimization</h3>
+          <p>Balance environmental goals with budget constraints through intelligent cost-benefit analysis and optimization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <div class="about-content">
+            <h2>About EcoRoute AI</h2>
+            <p class="lead">Revolutionizing logistics with intelligent, sustainable transportation solutions</p>
+            
+            <p>EcoRoute AI was founded with a mission to transform the global logistics industry by making sustainable transportation accessible, efficient, and profitable. Our cutting-edge artificial intelligence platform combines environmental responsibility with business intelligence.</p>
+            
+            <div class="about-stats">
+              <div class="stat">
+                <h3>500K+</h3>
+                <p>Routes Optimized</p>
+              </div>
+              <div class="stat">
+                <h3>45%</h3>
+                <p>Average CO₂ Reduction</p>
+              </div>
+              <div class="stat">
+                <h3>200+</h3>
+                <p>Partner Companies</p>
+              </div>
+            </div>
+            
+            <div class="mission-values">
+              <div class="value-item">
+                <h4>🌱 Sustainability First</h4>
+                <p>Every decision we make prioritizes environmental impact without compromising efficiency.</p>
+              </div>
+              <div class="value-item">
+                <h4>🚀 Innovation Driven</h4>
+                <p>We leverage the latest AI and machine learning technologies to stay ahead of industry needs.</p>
+              </div>
+              <div class="value-item">
+                <h4>🤝 Partnership Focused</h4>
+                <p>We work closely with our clients to understand their unique challenges and goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <div class="about-image">
+            <div class="image-placeholder">
+              <span class="material-icons">business</span>
+              <p>Our Vision: A Sustainable Future</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Ready to optimize your logistics? Contact our team for a personalized consultation</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="contact-form-card">
+            <h3>Send us a Message</h3>
+            
+            <!-- Thank You Message -->
+            <div *ngIf="showThankYouMessage" class="thank-you-message">
+              <div class="success-icon">
+                <span class="material-icons">check_circle</span>
+              </div>
+              <h4>Thank You!</h4>
+              <p>We have received your information and will get back to you shortly.</p>
+            </div>
+            
+            <!-- Contact Form -->
+            <form class="contact-form" (ngSubmit)="onSubmitContactForm($event)" *ngIf="!showThankYouMessage">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input type="text" id="lastName" name="lastName" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                  <label for="company">Company</label>
+                  <input type="text" id="company" name="company">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Select a topic</option>
+                  <option value="demo">Request a Demo</option>
+                  <option value="pricing">Pricing Information</option>
+                  <option value="partnership">Partnership Opportunities</option>
+                  <option value="support">Technical Support</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell us about your logistics needs and how we can help..." required></textarea>
+              </div>
+              
+              <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+            
+            <div class="contact-item">
+              <span class="material-icons">location_on</span>
+              <div>
+                <h4>Head Office</h4>
+                <p>123 Innovation Drive Capgemini<br>Airoli, CA 94206<br>India</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="material-icons">phone</span>
+              <div>
+                <h4>Phone</h4>
+                <p>+1 (555) 123-4567</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="material-icons">email</span>
+              <div>
+                <h4>Email</h4>
+                <p>contact&#64;ecoroute.ai<br>support&#64;ecoroute.ai</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="material-icons">schedule</span>
+              <div>
+                <h4>Business Hours</h4>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM PST<br>24/7 Support Available</p>
+              </div>
+            </div>
+            
+            <div class="social-links">
+              <h4>Follow Us</h4>
+              <div class="social-icons">
+                <a href="#" class="social-link">
+                  <span class="material-icons">facebook</span>
+                </a>
+                <a href="#" class="social-link">
+                  <span class="material-icons">alternate_email</span>
+                </a>
+                <a href="#" class="social-link">
+                  <span class="material-icons">business</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

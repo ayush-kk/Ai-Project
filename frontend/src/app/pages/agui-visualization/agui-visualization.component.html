@@ -1,0 +1,156 @@
+<div class="agui-visualization-container">
+  <div class="agui-header">
+    <h1 class="agui-title">ECO-route AI Processing</h1>
+    <p class="agui-subtitle">Claude 3.5 is optimizing your sustainable routes</p>
+  </div>
+
+  <div class="agui-content">
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="state.progress"></div>
+      </div>
+      <div class="progress-text">
+        <div>{{ state.progress }}% Complete</div>
+        <div>{{ state.overallStatus | titlecase }}</div>
+      </div>
+    </div>
+
+    <!-- Agent Steps Visualization -->
+    <div class="agent-steps">
+      <div *ngFor="let step of state.steps; let i = index" class="agent-step" 
+           [ngClass]="{'active': step.status === 'active', 
+                     'completed': step.status === 'completed', 
+                     'pending': step.status === 'pending',
+                     'current': i === state.currentStep}">
+        
+        <!-- Step Header -->
+        <div class="step-header">
+          <div class="step-icon">
+            <span class="step-number">{{ step.id }}</span>
+            <span class="status-icon">
+              <span *ngIf="step.status === 'pending'" class="material-icons">hourglass_empty</span>
+              <span *ngIf="step.status === 'active'" class="material-icons pulse">sync</span>
+              <span *ngIf="step.status === 'completed'" class="material-icons">check_circle</span>
+              <span *ngIf="step.status === 'failed'" class="material-icons">error</span>
+            </span>
+          </div>
+          <div class="step-info">
+            <div class="step-agent">{{ step.agent }}</div>
+            <div class="step-action">{{ step.action }}</div>
+          </div>
+          <div class="step-time" *ngIf="step.startTime">
+            <div *ngIf="step.status === 'active'">
+              {{ formatTime(step.startTime) }} ({{ getElapsedTime(step.startTime) }})
+            </div>
+            <div *ngIf="step.status === 'completed'">
+              {{ formatTime(step.startTime) }} - {{ formatTime(step.endTime) }}
+              ({{ getElapsedTime(step.startTime, step.endTime) }})
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Content -->
+        <div class="step-content" [class.expanded]="step.status === 'active' || step.status === 'completed'">
+          <div class="step-detail">{{ step.detail }}</div>
+          
+          <!-- Dynamic agent content based on step -->
+          <div class="agent-thoughts" *ngIf="step.status === 'active' || step.status === 'completed'">
+            <!-- Scenario agent thoughts -->
+            <ng-container *ngIf="step.id === 1">
+              <div class="thought-bubble">
+                <p class="thought-header">Scenario Agent Analysis</p>
+                <p>"{{ getThinkingContentForAgent('Scenario Agent') }}"</p>
+                <div class="typing-indicator" *ngIf="step.status === 'active'">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- Decision agent - consolidated thoughts -->
+            <ng-container *ngIf="step.id === 2">
+              <div class="thought-bubble">
+                <p class="thought-header">Decision Analysis</p>
+                <p>"{{ getThinkingContentForAgent('Decision Agent') }}"</p>
+                <div class="typing-indicator" *ngIf="step.status === 'active'">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- Discount agent thoughts -->
+            <ng-container *ngIf="step.id === 3">
+              <div class="thought-bubble">
+                <p class="thought-header">Discount Evaluation</p>
+                <p>"{{ getThinkingContentForAgent('Discount Agent') }}"</p>
+                <div class="typing-indicator" *ngIf="step.status === 'active'">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </ng-container>
+
+            <!-- Communication agent thoughts -->
+            <ng-container *ngIf="step.id === 4">
+              <div class="thought-bubble">
+                <p class="thought-header">Final Recommendation</p>
+                <p>"{{ getThinkingContentForAgent('Communication Agent') }}"</p>
+                <div class="typing-indicator" *ngIf="step.status === 'active'">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Route Preview (visible during later stages) -->
+    <div class="route-preview" *ngIf="state.currentStep >= 3 && state.routeOptions.length > 0">
+      <h3>Route Preview</h3>
+      <div class="preview-routes">
+        <div class="preview-route" *ngFor="let route of state.routeOptions.slice(0, 2); let i = index">
+          <div class="preview-route-header" [class.recommended]="i === 0">
+            <span class="route-rank">Option {{ i + 1 }}</span>
+            <span class="route-mode">{{ route.routeMode }}</span>
+          </div>
+          <div class="preview-route-body">
+            <div class="preview-route-path">
+              {{ route.fromCity }} → {{ route.toCity }}
+            </div>
+            <div class="preview-route-metrics">
+              <div class="metric">
+                <span class="metric-label">Time</span>
+                <span class="metric-value">{{ route.etaHours.toFixed(1) }} hrs</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">CO₂</span>
+                <span class="metric-value">{{ route.co2Kg.toFixed(0) }} kg</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Cost</span>
+                <span class="metric-value">${{ route.cost.toFixed(0) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="agui-footer">
+    <p class="powered-by">Powered by Claude 3.5 Sonnet & ECO-route AI</p>
+    <div *ngIf="state.overallStatus === 'completed'" class="redirect-message">
+      <span class="material-icons">check_circle</span>
+      <span>Processing complete!</span>
+      <button class="view-results-button" (click)="proceedToResults()">
+        <span class="material-icons">navigate_next</span>
+        View Route Options
+      </button>
+    </div>
+    <div *ngIf="state.overallStatus === 'failed'" class="error-message">
+      <span class="material-icons">error</span>
+      <span>An error occurred. Please try again.</span>
+      <button class="retry-button" (click)="goBackToShipment()">Return to Shipment Form</button>
+    </div>
+  </div>
+</div>

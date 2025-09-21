@@ -1,0 +1,37 @@
+<header class="header">
+  <div class="container header-container">
+    <div class="logo">
+      <a routerLink="/dashboard" class="logo-link">
+        <img src="assets/images/logo.png" alt="ECO-route-AI Logo" class="logo-image">
+        <span class="logo-text">ECO-route-AI</span>
+      </a>
+    </div>
+    
+    <!-- Mobile menu toggle button -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()">
+      <span class="material-icons">{{ isMobileMenuOpen ? 'close' : 'menu' }}</span>
+    </button>
+    
+    <!-- Navigation links -->
+    <nav class="navigation" [class.active]="isMobileMenuOpen">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+      <a routerLink="/shipment" routerLinkActive="active" class="nav-link">Plan Shipment</a>
+      <a routerLink="/shipment-data" routerLinkActive="active" class="nav-link">My Shipments</a>
+      
+      <div class="nav-actions">
+        <span class="user-welcome">
+          <span class="material-icons">account_circle</span>
+          Welcome, {{ getUserDisplayName() }}
+        </span>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link profile-btn">
+          <span class="material-icons">settings</span>
+          Profile
+        </a>
+        <button class="logout-btn" (click)="logout()">
+          <span class="material-icons">logout</span>
+          Logout
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>

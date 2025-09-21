@@ -1,0 +1,74 @@
+<div class="page-wrapper">
+  <div class="register-container">
+    <div class="left-section">
+      <div class="overlay">
+        <!-- <h1>Join EcoRoute AI</h1>
+        <p>Start optimizing your logistics with intelligent decisions.</p> -->
+      </div>
+    </div>
+
+    <div class="right-section">
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+        <div class="logo-container">
+          <img [src]="'./assets/images/logo.png'" alt="EcoRoute AI Logo" class="logo-image" />
+          <div class="logo-text">EcoRoute AI</div>
+        </div>
+        <h2>Create Account</h2>
+
+        <!-- Show any registration errors -->
+        <div *ngIf="registrationError" class="error-message">
+          {{ registrationError }}
+        </div>
+
+        <input type="text" placeholder="Full Name" formControlName="fullName" [disabled]="isSubmitting" />
+        <div *ngIf="registerForm.get('fullName')?.touched && registerForm.get('fullName')?.invalid" class="error">
+          Full Name is required.
+        </div>
+
+        <input type="text" placeholder="Company Name" formControlName="companyName" [disabled]="isSubmitting" />
+        <div *ngIf="registerForm.get('companyName')?.touched && registerForm.get('companyName')?.invalid" class="error">
+          Company Name is required.
+        </div>
+
+        <input type="email" placeholder="Email Address" formControlName="email" [disabled]="isSubmitting" />
+        <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid" class="error">
+          <div *ngIf="registerForm.get('email')?.errors?.['required']">Email is required.</div>
+          <div *ngIf="registerForm.get('email')?.errors?.['email']">Enter a valid email address.</div>
+        </div>
+
+        <input type="password" placeholder="Password" formControlName="password" [disabled]="isSubmitting" />
+        <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid" class="error">
+          <div *ngIf="registerForm.get('password')?.errors?.['required']">Password is required.</div>
+          <div *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters.</div>
+        </div>
+
+        <input type="password" placeholder="Confirm Password" formControlName="confirmPassword" [disabled]="isSubmitting" />
+        <div *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.invalid" class="error">
+          Confirm Password is required.
+        </div>
+        <div *ngIf="registerForm.errors?.['passwordMismatch'] && registerForm.get('confirmPassword')?.touched" class="error">
+          Passwords do not match.
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" formControlName="terms" [disabled]="isSubmitting" />
+          <label for="terms">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </label>
+        </div>
+        <div *ngIf="registerForm.get('terms')?.touched && registerForm.get('terms')?.invalid" class="error">
+          You must agree to the terms.
+        </div>
+
+        <button type="submit" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Create Account</span>
+          <span *ngIf="isSubmitting">Creating account...</span>
+        </button>
+
+        <p class="signin-link">
+          Already have an account? <a routerLink="/login">Sign in</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="stat-card">
+  <div class="stat-icon" [ngClass]="'bg-' + color">
+    <!-- Using leaf.png image specifically for Green Impact Score instead of the SVG icon -->
+    <img *ngIf="title === 'Green Impact Score'" src="assets/images/leaf.png" alt="Green Impact" class="leaf-logo">
+    
+    <!-- Enhanced CO2 Saved card with eco-friendly cloud icon -->
+    <div *ngIf="title === 'CO₂ Saved'" class="co2-icon-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+        <path d="M8 14l2 2 4-4" stroke="#22c55e" stroke-width="2"></path>
+      </svg>
+      <span class="co2-badge">ECO</span>
+    </div>
+    
+    <!-- Enhanced Total Savings card with money/dollar icon -->
+    <div *ngIf="title === 'Total Savings'" class="savings-icon-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="1" x2="12" y2="23"></line>
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+      </svg>
+      <div class="savings-sparkle">✨</div>
+    </div>
+    
+    <!-- Enhanced Active Coupons card with ticket/coupon icon -->
+    <div *ngIf="title === 'Active Coupons'" class="coupon-icon-container">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"></path>
+        <path d="M13 5v2"></path>
+        <path d="M13 17v2"></path>
+        <path d="M13 11v2"></path>
+      </svg>
+      <div class="coupon-percent">%</div>
+    </div>
+    
+    <!-- Fallback for any other icons -->
+    <span *ngIf="!['Green Impact Score', 'CO₂ Saved', 'Total Savings', 'Active Coupons'].includes(title)" [innerHTML]="getIcon(icon)"></span>
+  </div>
+  <div class="stat-value">{{value}}</div>
+  <div class="stat-title">{{title}}</div>
+  <div class="stat-change">{{change}}</div>
+  <div class="progress-bar" *ngIf="color === 'green'">
+    <div class="progress-fill"></div>
+  </div>
+</div>

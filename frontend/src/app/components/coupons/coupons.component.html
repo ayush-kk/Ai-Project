@@ -1,0 +1,15 @@
+<div class="coupons-list">
+  <div class="coupon" *ngFor="let coupon of coupons" (click)="onCouponClicked(coupon)">
+    <div class="coupon-info">
+      <div class="coupon-title">{{coupon.title}}</div>
+      <div class="coupon-description">{{coupon.description}}</div>
+      <div class="coupon-code">
+        <span>Code: {{coupon.code}}</span>
+        <span class="coupon-expiry">Expires: {{coupon.expires}}</span>
+      </div>
+    </div>
+    <div class="coupon-discount" [ngClass]="{'percent': coupon.discount.includes('%')}">
+      {{coupon.discount}}
+    </div>
+  </div>
+</div>

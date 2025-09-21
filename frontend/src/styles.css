@@ -1,0 +1,827 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Hide app header completely on landing page */
+app-landing app-header,
+.landing-page app-header,
+app-root app-landing ~ app-header,
+body:has(app-landing) app-header {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+/* Additional targeting for Angular components */
+app-header[ng-reflect-show-header="false"] {
+  display: none !important;
+}
+
+/* Force hide on root level */
+app-root:has(app-landing) app-header {
+  display: none !important;
+}
+
+/* Ensure landing page takes full viewport */
+app-landing {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Reset styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  color: #333;
+  background-color: #f0f9f0; /* Light green background */
+}
+
+app-root {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: #f0f9f0; /* Light green background */
+}
+
+/* Material Icons */
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card Styles */
+.card {
+  background-color: #fbfefb; /* Very light green for cards */
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Button Styles */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: #10b981;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6b7280;
+  color: white;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid #10b981;
+  color: #10b981;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Route Card Styles */
+.route-card {
+  background-color: #fbfefb; /* Very light green for route cards */
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.route-card.recommended {
+  border: 2px solid #10b981;
+}
+
+.recommended-badge {
+  background-color: #10b981;
+  color: white;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.card-content {
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+}
+
+/* Transport Section */
+.transport-section {
+  width: 150px;
+}
+
+.transport-section h3 {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.transport-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-icons {
+  display: flex;
+  align-items: center;
+}
+
+.mode-item {
+  display: flex;
+  align-items: center;
+}
+
+.mode-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.mode-icon[data-mode="rail"] {
+  background-color: #3b82f6;
+}
+
+.mode-icon[data-mode="ev"] {
+  background-color: #10b981;
+}
+
+.mode-icon[data-mode="walk"] {
+  background-color: #8b5cf6;
+}
+
+.mode-icon[data-mode="highway"] {
+  background-color: #f59e0b;
+}
+
+.mode-icon[data-mode="ship"] {
+  background-color: #06b6d4;
+}
+
+.connector {
+  height: 2px;
+  width: 12px;
+  background-color: #d1d5db;
+  margin: 0 4px;
+}
+
+.mode-labels {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Metrics Section */
+.metrics-section {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  background-color: #f5fdf5; /* Light green for metric cards */
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.metric-icon .material-icons {
+  font-size: 20px;
+}
+
+.metric-content {
+  width: 100%;
+}
+
+.metric-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.metric-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.time-metric .metric-icon {
+  background-color: #dbeafe;
+}
+
+.time-metric .metric-icon .material-icons {
+  color: #3b82f6;
+}
+
+.cost-metric .metric-icon {
+  background-color: #d1fae5;
+}
+
+.cost-metric .metric-icon .material-icons {
+  color: #10b981;
+}
+
+/* CO2 Section */
+.co2-section {
+  background-color: #f5fdf5; /* Light green for CO2 section */
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.co2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.co2-title {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.co2-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.impact-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  width: fit-content;
+}
+
+.impact-badge.excellent {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.impact-badge.good {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.impact-badge.high {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.impact-badge .impact-icon {
+  display: flex;
+  align-items: center;
+}
+
+.impact-badge .impact-icon .material-icons {
+  font-size: 14px;
+}
+
+.co2-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.co2-bar {
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.co2-bar .co2-progress {
+  height: 100%;
+}
+
+.co2-bar .co2-progress.excellent {
+  background-color: #10b981;
+}
+
+.co2-bar .co2-progress.good {
+  background-color: #f59e0b;
+}
+
+.co2-bar .co2-progress.high {
+  background-color: #ef4444;
+}
+
+.co2-value {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Eco Score Section */
+.eco-score-section {
+  background-color: #f5fdf5; /* Light green for eco score section */
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eco-score-label {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.eco-score-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.eco-score-circle.excellent {
+  background-color: #10b981;
+}
+
+.eco-score-circle.good {
+  background-color: #f59e0b;
+}
+
+.eco-score-circle.high {
+  background-color: #ef4444;
+}
+
+.eco-score-circle .score-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.eco-score-circle .score-text {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.reliability-text {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.route-description {
+  padding: 0 20px;
+  margin-bottom: 16px;
+  color: #4b5563;
+}
+
+.eco-info {
+  margin: 0 20px 16px;
+  background-color: #ecfdf5;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eco-info .eco-info-icon {
+  color: #10b981;
+}
+
+.eco-info .eco-info-icon .material-icons {
+  font-size: 20px;
+}
+
+.eco-info .eco-info-text {
+  font-size: 14px;
+  color: #065f46;
+}
+
+.card-actions {
+  padding: 16px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.card-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.card-actions button .material-icons {
+  font-size: 18px;
+}
+
+.card-actions .eco-choice {
+  background-color: #10b981;
+}
+
+/* Route Simulation Styles */
+.route-simulation {
+  padding: 24px 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.filter-card {
+  margin-bottom: 16px;
+  padding: 16px;
+}
+
+.filter-items {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.filter-icon.location-icon {
+  background-color: #d1fae5;
+}
+
+.filter-icon.location-icon::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+}
+
+.filter-icon.weight-icon {
+  background-color: #dbeafe;
+}
+
+.filter-icon.weight-icon::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  background-color: #3b82f6;
+  border-radius: 1px;
+}
+
+.filter-icon.type-icon {
+  background-color: #f3e8ff;
+}
+
+.filter-icon.type-icon::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #8b5cf6;
+  border-radius: 2px;
+}
+
+.filter-label {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.filter-value {
+  font-weight: 500;
+  color: #111827;
+}
+
+.sort-card {
+  margin-bottom: 24px;
+  padding: 16px;
+}
+
+.sort-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sort-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.sort-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.sort-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.sort-btn.active {
+  background-color: #10b981;
+  color: white;
+}
+
+.sort-btn .material-icons {
+  font-size: 16px;
+}
+
+.routes-container {
+  margin-bottom: 32px;
+}
+
+.comparison-container {
+  margin-bottom: 32px;
+  padding: 20px;
+}
+
+.comparison-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+.comparison-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background-color: #f3f4f6;
+  color: #111827;
+  font-weight: 500;
+}
+
+.tab-btn .material-icons {
+  font-size: 16px;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.chart-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chart-label {
+  width: 80px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.chart-bar {
+  flex: 1;
+  height: 24px;
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bar-fill.cost-bar {
+  background-color: #10b981;
+}
+
+.bar-fill.time-bar {
+  background-color: #3b82f6;
+}
+
+.bar-fill.eco-good {
+  background-color: #10b981;
+}
+
+.bar-fill.eco-medium {
+  background-color: #f59e0b;
+}
+
+.bar-fill.eco-bad {
+  background-color: #ef4444;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.action-buttons button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+.action-buttons button .material-icons {
+  font-size: 18px;
+}
+
+.help-text {
+  text-align: center;
+  color: #6b7280;
+}
+
+.help-text a {
+  color: #10b981;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.help-text a:hover {
+  text-decoration: underline;
+}
+
+/* App Container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 8px;
+}
+
+.gap-4 {
+  gap: 16px;
+}
+
+.mt-2 {
+  margin-top: 8px;
+}
+
+.mt-4 {
+  margin-top: 16px;
+}
+
+.mb-2 {
+  margin-bottom: 8px;
+}
+
+.mb-4 {
+  margin-bottom: 16px;
+}

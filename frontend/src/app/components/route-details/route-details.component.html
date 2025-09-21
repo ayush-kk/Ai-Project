@@ -1,0 +1,218 @@
+<div class="route-details">
+  <div class="details-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="material-icons">arrow_back</span>
+      Back to Routes
+    </button>
+    
+    <h1 class="page-title">Route Details</h1>
+    
+    <div class="route-badge" [class.recommended]="route?.isRecommended">
+      <span class="material-icons" *ngIf="route?.isRecommended">star</span>
+      {{ route?.isRecommended ? 'AI Recommended' : 'Alternative Route' }}
+    </div>
+  </div>
+
+  <div class="details-content" *ngIf="route">
+    <!-- Route Overview Card -->
+    <div class="overview-card card">
+      <h2 class="card-title">
+        <span class="material-icons">route</span>
+        Route Overview
+      </h2>
+      
+      <div class="route-summary">
+        <div class="transport-chain">
+          <div *ngFor="let mode of route.transportModes; let i = index; let last = last" class="transport-step">
+            <div class="mode-icon" [attr.data-mode]="mode.type.toLowerCase()">
+              <span class="material-icons">{{ mode.icon }}</span>
+            </div>
+            <div class="mode-info">
+              <div class="mode-name">{{ mode.type }}</div>
+              <div class="mode-description">{{ getTransportModeDescription(mode.type) }}</div>
+            </div>
+            <div class="connector" *ngIf="!last">
+              <span class="material-icons">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="route-description-detailed">
+          <h3>AI Analysis</h3>
+          <p class="ai-summary">{{ route.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Metrics Grid -->
+    <div class="metrics-grid">
+      <div class="metric-card card time-metric">
+        <div class="metric-header">
+          <span class="material-icons">schedule</span>
+          <h3>Delivery Time</h3>
+        </div>
+        <div class="metric-value">{{ route.estimatedTime.hours }}h {{ route.estimatedTime.minutes }}m</div>
+        <div class="metric-subtitle">Estimated total duration</div>
+      </div>
+
+      <div class="metric-card card cost-metric">
+        <div class="metric-header">
+          <span class="material-icons">attach_money</span>
+          <h3>Total Cost</h3>
+        </div>
+        <div class="metric-value">${{ route.totalCost.toLocaleString() }}</div>
+        <div class="metric-subtitle">All-inclusive pricing</div>
+      </div>
+
+      <div class="metric-card card eco-metric">
+        <div class="metric-header">
+          <span class="material-icons">eco</span>
+          <h3>Eco Score</h3>
+        </div>
+        <div class="metric-value eco-score" [class]="getScoreClass(route.ecoScore.score)">
+          {{ route.ecoScore.score }}/100
+        </div>
+        <div class="metric-subtitle">{{ route.ecoScore.reliability }}% reliability</div>
+      </div>
+
+      <div class="metric-card card emissions-metric">
+        <div class="metric-header">
+          <span class="material-icons">co2</span>
+          <h3>CO₂ Emissions</h3>
+        </div>
+        <div class="metric-value emissions-value" [class]="getImpactClass(route.emissions.impact)">
+          {{ formatEmissions(route.emissions.amount) }}
+        </div>
+        <div class="metric-subtitle">{{ route.emissions.impact }} impact</div>
+      </div>
+    </div>
+
+    <!-- Cost Breakdown -->
+    <div class="breakdown-card card">
+      <h2 class="card-title">
+        <span class="material-icons">account_balance_wallet</span>
+        Cost Breakdown
+      </h2>
+      
+      <div class="breakdown-content">
+        <div *ngFor="let item of getCostBreakdown()" class="breakdown-item">
+          <div class="breakdown-mode">
+            <span class="mode-label">{{ item.mode }} Transport</span>
+            <span class="mode-percentage">{{ item.percentage.toFixed(0) }}%</span>
+          </div>
+          <div class="breakdown-bar">
+            <div class="bar-fill" [style.width.%]="item.percentage"></div>
+          </div>
+          <div class="breakdown-cost">${{ item.cost.toLocaleString() }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Breakdown -->
+    <div class="breakdown-card card">
+      <h2 class="card-title">
+        <span class="material-icons">timeline</span>
+        Time Breakdown
+      </h2>
+      
+      <div class="breakdown-content">
+        <div *ngFor="let item of getTimeBreakdown()" class="breakdown-item">
+          <div class="breakdown-mode">
+            <span class="mode-label">{{ item.mode }} Transport</span>
+            <span class="mode-description">{{ item.description }}</span>
+          </div>
+          <div class="breakdown-time">{{ item.hours.toFixed(1) }}h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Environmental Impact -->
+    <div class="environmental-card card">
+      <h2 class="card-title">
+        <span class="material-icons">nature</span>
+        Environmental Impact
+      </h2>
+      
+      <div class="environmental-content">
+        <div class="impact-visualization">
+          <div class="impact-circle" [class]="getImpactClass(route.emissions.impact)">
+            <div class="impact-value">{{ formatEmissions(route.emissions.amount) }}</div>
+            <div class="impact-label">CO₂ Emissions</div>
+          </div>
+          
+          <div class="impact-comparison">
+            <div class="comparison-item">
+              <span class="material-icons">nature</span>
+              <span>{{ route.emissions.impact }} environmental impact</span>
+            </div>
+            <div class="comparison-item">
+              <span class="material-icons">eco</span>
+              <span>Eco score: {{ route.ecoScore.score }}/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sustainability-notes">
+          <h4>Sustainability Features</h4>
+          <ul>
+            <li *ngIf="hasTransportMode('EV')">
+              <span class="material-icons">electric_car</span>
+              Electric vehicle delivery reduces last-mile emissions
+            </li>
+            <li *ngIf="hasTransportMode('Rail')">
+              <span class="material-icons">train</span>
+              Rail transport offers excellent fuel efficiency and reduced emissions
+            </li>
+            <li *ngIf="hasTransportMode('Ship')">
+              <span class="material-icons">directions_boat</span>
+              Sea freight provides low emissions per ton-kilometer
+            </li>
+            <li *ngIf="hasTransportMode('Highway')">
+              <span class="material-icons">local_shipping</span>
+              Optimized highway routes minimize fuel consumption and emissions
+            </li>
+            <li *ngIf="hasTransportMode('Walk')">
+              <span class="material-icons">directions_walk</span>
+              Walking delivery provides zero-emission final mile transport
+            </li>
+            <li>
+              <span class="material-icons">verified</span>
+              Multimodal combination maximizes efficiency and sustainability
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-section">
+      <button class="btn-secondary" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        Compare with Other Routes
+      </button>
+      
+      <button class="btn-primary" *ngIf="!route.isRecommended" (click)="selectThisRoute()">
+        <span class="material-icons">check_circle</span>
+        Select This Route
+      </button>
+      
+      <button class="btn-primary" (click)="proceedToBooking()">
+        <span class="material-icons">shopping_cart</span>
+        Proceed to Booking
+      </button>
+    </div>
+  </div>
+
+  <!-- Error state if no route data -->
+  <div class="error-state" *ngIf="!route">
+    <div class="error-content">
+      <span class="material-icons">error_outline</span>
+      <h2>Route not found</h2>
+      <p>Unable to load route details. Please go back and try again.</p>
+      <button class="btn-primary" (click)="goBack()">
+        <span class="material-icons">arrow_back</span>
+        Back to Routes
+      </button>
+    </div>
+  </div>
+</div>

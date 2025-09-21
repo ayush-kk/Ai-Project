@@ -1,0 +1,39 @@
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">
+      <img src="assets/eco-icon.svg" alt="EcoRoute AI">
+    </div>
+    <div class="logo-text">EcoRoute AI</div>
+  </div>
+
+  <div class="user-profile" *ngIf="user">
+    <div class="avatar">{{ user.avatar }}</div>
+    <div class="user-info">
+      <div class="user-name">{{ user.name }}</div>
+      <div class="user-role">{{ user.role }}</div>
+    </div>
+  </div>
+
+  <nav class="navigation">
+    <a routerLink="/home" routerLinkActive="active" class="nav-item">
+      <i class="nav-icon home-icon"></i>
+      <span>Home</span>
+    </a>
+    <a routerLink="/plan-shipment" routerLinkActive="active" class="nav-item">
+      <i class="nav-icon plan-icon"></i>
+      <span>Plan Shipment</span>
+    </a>
+    <a routerLink="/shipments" routerLinkActive="active" class="nav-item active">
+      <i class="nav-icon shipments-icon"></i>
+      <span>My Shipments</span>
+    </a>
+    <a routerLink="/coupons" routerLinkActive="active" class="nav-item">
+      <i class="nav-icon coupons-icon"></i>
+      <span>Coupons</span>
+    </a>
+    <a routerLink="/logout" class="nav-item">
+      <i class="nav-icon logout-icon"></i>
+      <span>Logout</span>
+    </a>
+  </nav>
+</div>

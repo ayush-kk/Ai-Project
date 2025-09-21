@@ -1,0 +1,184 @@
+.register-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.left-section {
+  flex: 1;
+  background-image: url('/assets/images/registerBG.png');
+  /* C:\Users\LAVJAIN\Hackathon\frontend\src\assets\images\registerBG.png */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: white;
+}
+
+.overlay {
+  background-color: transparent;
+  height: 100%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.overlay h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.overlay p {
+  font-size: 18px;
+  max-width: 400px;
+}
+
+.right-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background-color: #f9f9f9;
+}
+
+.register-form {
+  width: 100%;
+  max-width: 450px;  /* Increased from 400px */
+  display: flex;
+  flex-direction: column;
+}
+
+.register-form h2 {
+  margin-bottom: 20px;
+  font-size: 28px;  /* Increased from default size */
+  text-align: center;
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
+  padding: 14px;  /* Increased from 12px */
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;  /* Increased font size */
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.checkbox-group input {
+  margin-right: 10px;
+  margin-top: 4px;
+}
+
+.checkbox-group a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+button {
+  padding: 14px;  /* Increased from 12px */
+  background: linear-gradient(to right, #00c853, #00b0ff);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;  /* Increased font size */
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.signin-link {
+  margin-top: 20px;  /* Increased from 15px */
+  font-size: 16px;  /* Increased from 14px */
+  text-align: center;
+}
+
+.error {
+  color: #e53935;  /* Darker red for better visibility */
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.error-message {
+  color: white;
+  background-color: #e53935;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #eaeaea;
+  padding: 20px;
+}
+
+.register-container {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;  /* Increased from 1000px to match login */
+  min-height: 700px;  /* Increased from 600px to match login */
+  height: auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;  /* Increased from 20px to match login */
+  justify-content: center;
+}
+
+.logo-image {
+  max-width: 48px;  /* Increased from 40px to match login */
+  height: 48px;  /* Increased from 40px to match login */
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 2rem;  /* Increased from 1.7rem to match login */
+  font-weight: bold;
+  background: linear-gradient(to right, #00c853, #00b0ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (max-width: 768px) {
+  .register-container {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .left-section, .right-section {
+    flex: none;
+    width: 100%;
+  }
+  
+  .left-section {
+    height: 200px;
+  }
+}
+
